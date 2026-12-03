@@ -5,7 +5,9 @@ const connectDB = require('./config/db');
 
 const app = express();
 connectDB();
-
+app.get('/', (req, res) => {
+  res.status(200).json({ status: 'ok', message: 'ShopMERN API is running' });
+});
 // 1. Middleware (always BEFORE routes)
 app.use(
   cors({
